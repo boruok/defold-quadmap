@@ -1,0 +1,4 @@
+images {
+  image: "/assets/tileset.png"
+}
+extrude_borders: 2

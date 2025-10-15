@@ -1,0 +1,50 @@
+local tilemap = require("modules.tilemap")
+local ID_BODY = "#body"
+
+go.property("layer", 0.2)
+go.property("speed", 0.6)
+
+local function move(self, x, y)
+	if self.moving then
+		return -- can't move while moving
+	end
+	self.moving = true
+
+	local pos = go.get_position()
+	local cx, cy = tilemap.world_to_tile(pos.x, pos.y)
+	local tx, ty = cx + x, cy + y
+	local wx, wy = tilemap.tile_to_world(tx, ty)
+	sprite.play_flipbook(ID_BODY, "walk")
+	sprite.set_hflip(ID_BODY, pos.x > wx)
+
+	pos.x, pos.y, pos.z = wx, wy, tilemap.y_sort(self.layer, tx, ty)
+	go.animate(".", "position", go.PLAYBACK_ONCE_FORWARD, pos, go.EASING_LINEAR, self.speed, 0, function ()
+		self.moving = false
+		sprite.play_flipbook(ID_BODY, "idle")
+	end)
+end
+
+function init(self)
+	msg.post(".", "acquire_input_focus")
+	self.moving = false
+
+	-- fix z position
+	local pos = go.get_position()
+	local cx, cy = tilemap.world_to_tile(pos.x, pos.y)
+	pos.z = tilemap.y_sort(self.layer, cx, cy)
+	go.set_position(pos)
+end
+
+function on_input(self, action_id, action)
+	if action.pressed then
+		if action_id == hash("up") then
+			move(self, 0, 1)
+		elseif action_id == hash("down") then
+			move(self, 0, -1)
+		elseif action_id == hash("left") then
+			move(self, -1, 0)
+		elseif action_id == hash("right") then
+			move(self, 1, 0)
+		end
+	end
+end

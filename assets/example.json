@@ -1,0 +1,114 @@
+{ "columns":0,
+ "grid":
+    {
+     "height":1,
+     "orientation":"orthogonal",
+     "width":1
+    },
+ "margin":0,
+ "name":"example",
+ "spacing":0,
+ "tilecount":16,
+ "tiledversion":"1.11.2",
+ "tileheight":16,
+ "tiles":[
+        {
+         "id":0,
+         "image":"tiled\/Slice 17.png",
+         "imageheight":16,
+         "imagewidth":32
+        }, 
+        {
+         "id":1,
+         "image":"tiled\/Slice 18.png",
+         "imageheight":16,
+         "imagewidth":32
+        }, 
+        {
+         "id":2,
+         "image":"tiled\/Slice 19.png",
+         "imageheight":16,
+         "imagewidth":32
+        }, 
+        {
+         "id":3,
+         "image":"tiled\/Slice 20.png",
+         "imageheight":16,
+         "imagewidth":32
+        }, 
+        {
+         "id":4,
+         "image":"tiled\/Slice 21.png",
+         "imageheight":16,
+         "imagewidth":32
+        }, 
+        {
+         "id":5,
+         "image":"tiled\/Slice 22.png",
+         "imageheight":16,
+         "imagewidth":32
+        }, 
+        {
+         "id":6,
+         "image":"tiled\/Slice 23.png",
+         "imageheight":16,
+         "imagewidth":32
+        }, 
+        {
+         "id":7,
+         "image":"tiled\/Slice 24.png",
+         "imageheight":16,
+         "imagewidth":32
+        }, 
+        {
+         "id":8,
+         "image":"tiled\/Slice 25.png",
+         "imageheight":16,
+         "imagewidth":32
+        }, 
+        {
+         "id":9,
+         "image":"tiled\/Slice 26.png",
+         "imageheight":16,
+         "imagewidth":32
+        }, 
+        {
+         "id":10,
+         "image":"tiled\/Slice 27.png",
+         "imageheight":16,
+         "imagewidth":32
+        }, 
+        {
+         "id":11,
+         "image":"tiled\/Slice 28.png",
+         "imageheight":16,
+         "imagewidth":32
+        }, 
+        {
+         "id":12,
+         "image":"tiled\/Slice 29.png",
+         "imageheight":16,
+         "imagewidth":32
+        }, 
+        {
+         "id":13,
+         "image":"tiled\/Slice 30.png",
+         "imageheight":16,
+         "imagewidth":32
+        }, 
+        {
+         "id":14,
+         "image":"tiled\/Slice 31.png",
+         "imageheight":16,
+         "imagewidth":32
+        }, 
+        {
+         "id":15,
+         "image":"tiled\/Slice 32.png",
+         "imageheight":16,
+         "imagewidth":32
+        }],
+ "tilewidth":32,
+ "type":"tileset",
+ "version":"1.10"
+}

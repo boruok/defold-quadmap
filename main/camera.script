@@ -1,0 +1,41 @@
+local camera_id = "#camera"
+go.property("zoom_speed", 8)
+go.property("zoom_amount", 0.2)
+go.property("zoom_max", 2)
+go.property("zoom_min", 4)
+go.property("drag_speed", 8)
+
+function init(self)
+	msg.post(".", "acquire_input_focus")
+	self.pressed = false
+	self.zoom_cur = camera.get_orthographic_zoom(camera_id)
+	self.zoom_tar = self.zoom_cur
+	self.drag_cur = go.get_position(".")
+	self.drag_tar = self.drag_cur
+end
+
+function update(self, dt)
+	self.zoom_cur = self.zoom_cur + (self.zoom_tar - self.zoom_cur) * self.zoom_speed * dt
+	camera.set_orthographic_zoom(camera_id, self.zoom_cur)
+
+	self.drag_cur = self.drag_cur + (self.drag_tar - self.drag_cur) * self.drag_speed * dt
+	go.set_position(self.drag_cur)
+end
+
+function on_input(self, action_id, action)
+	-- scroll
+	if action_id == hash("touch") then
+		self.pressed = action.value == 1
+	end
+	if action_id == nil and self.pressed then
+		self.drag_tar.x = self.drag_tar.x - action.dx / self.zoom_cur
+		self.drag_tar.y = self.drag_tar.y - action.dy / self.zoom_cur
+	end
+
+	-- zoom
+	if action_id == hash("wheel_up") then
+		self.zoom_tar = self.zoom_tar + self.zoom_amount
+	elseif action_id == hash("wheel_down") then
+		self.zoom_tar = self.zoom_tar - self.zoom_amount
+	end
+end
